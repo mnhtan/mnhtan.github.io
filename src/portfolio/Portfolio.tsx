@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import Hero from "./Hero";
+import CareerTimeline from "./CareerTimeline";
 import AuroraReport from "./AuroraReport";
 import SalesDemo from "./SalesDemo";
 import { projects, PortfolioProject } from "./projectData";
@@ -226,33 +227,28 @@ function PortfolioContent() {
             </h2>
           </Reveal>
           <EditorialStatement />
-          <Reveal className="profile-editorial">
-            <p className="profile-description">
-              Là Account Manager tại Viettel với nền tảng Khoa học dữ liệu, tôi
-              kết nối nhu cầu kinh doanh với web, phân tích dữ liệu và AI. Những
-              dự án ở đây bắt đầu từ công việc thực tế và quá trình học tập.
-            </p>
-            <p className="profile-aside">SQL · Python · Power BI · Web</p>
+          <Reveal className="profile-brief">
+            <div>
+              <p className="section-index">PHAN MINH TÂN / SALES TECH</p>
+              <p className="profile-description">
+                Tôi là Account Manager tại Viettel. Khi một khách hàng cần
+                chuyển một quy trình thủ công lên môi trường số, tôi bắt đầu
+                bằng việc hiểu cách họ đang làm và bước nào mất thời gian nhất.
+              </p>
+              <p className="profile-description">
+                Nền tảng Khoa học dữ liệu giúp tôi phân tích vấn đề. Tôi cũng
+                xây công cụ web như AMHub để theo dõi việc chăm sóc và gia hạn
+                khách hàng trong công việc hằng ngày.
+              </p>
+              <p className="profile-aside">B2B · Quy trình số · Dữ liệu · Web</p>
+            </div>
+            <figure className="profile-portrait">
+              <img src="/images/profile-photo.jpg" alt="Chân dung Phan Minh Tân"
+                width="1920" height="2560" loading="lazy" />
+              <figcaption>Phan Minh Tân</figcaption>
+            </figure>
           </Reveal>
-          <details className="profile-background">
-            <summary>
-              Kinh nghiệm & nền tảng <span>↗</span>
-            </summary>
-            <dl>
-              <div>
-                <dt>Công việc</dt>
-                <dd>Account Manager · Viettel</dd>
-              </div>
-              <div>
-                <dt>Trải nghiệm</dt>
-                <dd>Data Analyst Intern · TK Ventures · 06–08/2025</dd>
-              </div>
-              <div>
-                <dt>Đào tạo</dt>
-                <dd>Cử nhân CNTT, Khoa học dữ liệu · HUFLIT · 2025</dd>
-              </div>
-            </dl>
-          </details>
+          <CareerTimeline />
         </section>
         <section id="du-an" className="work" aria-labelledby="work-title">
           <Reveal className="work-heading wrap">
@@ -306,31 +302,31 @@ function PortfolioContent() {
             </h2>
           </Reveal>
           <p className="capabilities-intro">
-            Mỗi năng lực, một dự án để khám phá.
+            Bốn điểm mạnh, mỗi điểm có một dự án minh họa.
           </p>
           <div className="capability-list">
             {[
               [
                 "Tư vấn giải pháp",
-                "Tìm hiểu nhu cầu, trình bày phương án và đồng hành cùng khách hàng.",
+                "Giải thích giải pháp bằng tình huống thực tế, như cách loa Tendoo xác nhận thanh toán tại quầy.",
                 "Tendoo Voice",
                 "tendoo",
               ],
               [
                 "Web & quy trình",
-                "Landing page, công cụ cho đội AM và những bước công việc có thể tự động hóa.",
-                "AMHub / AM Landing",
+                "Biến việc chăm sóc, gia hạn và nhập bảng tính thành các bước theo dõi được trong AMHub.",
+                "AMHub",
                 "amhub",
               ],
               [
                 "Phân tích dữ liệu",
-                "SQL, Python và Power BI để làm rõ vấn đề và ưu tiên hành động.",
+                "Dùng dữ liệu để đặt câu hỏi, rồi xây báo cáo Power BI từ tổng quan đến phân khúc và rủi ro.",
                 "Aurora Banking",
                 "aurora",
               ],
               [
                 "AI ứng dụng",
-                "Xử lý dữ liệu, huấn luyện YOLOv8, tích hợp ByteTrack và demo Streamlit.",
+                "Trong đề tài nhóm, tôi chuẩn bị dữ liệu, huấn luyện YOLOv8, so sánh trình theo dõi và xây demo Streamlit.",
                 "Traffic Flow · Đề tài nhóm",
                 "traffic",
               ],
