@@ -1,13 +1,6 @@
 {
     "short_name": "PMT Portfolio",
-    "name": "Phan Minh Tân - AI Engineer Intern Portfolio",
-    "icons": [
-        {
-            "src": "favicon.ico",
-            "sizes": "64x64 32x32 24x24 16x16",
-            "type": "image/x-icon"
-        }
-    ],
+    "name": "Phan Minh Tân | Portfolio",
     "start_url": ".",
     "display": "standalone",
     "theme_color": "#3b82f6",
