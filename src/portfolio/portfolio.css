@@ -19,23 +19,31 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 35px;
   scrollbar-width: thin;
-  scrollbar-color: #9d9588 var(--paper);
+  scrollbar-color: #c6beb1 var(--paper);
   scrollbar-gutter: stable;
 }
+@supports selector(::-webkit-scrollbar) {
+  html {
+    /* Non-auto standard properties override WebKit's width and button styles. */
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+}
 html::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 html::-webkit-scrollbar-track {
   background: var(--paper);
 }
 html::-webkit-scrollbar-thumb {
-  background: #9d9588;
-  border: 2px solid var(--paper);
-  border-radius: 8px;
+  background: #c6beb1;
+  border: 1px solid var(--paper);
+  border-radius: 999px;
+  min-height: 44px;
 }
 html::-webkit-scrollbar-thumb:hover {
-  background: #746b5f;
+  background: #aaa191;
 }
 html::-webkit-scrollbar-button {
   display: none;
