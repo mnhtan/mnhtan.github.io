@@ -1,4 +1,18 @@
-# Portfolio - Phan Minh Tân
+# Phan Minh Tân · Sales Tech, Data & AI
+
+Portfolio cá nhân kết nối bài toán kinh doanh với công cụ web, phân tích dữ liệu và AI. Trang giới thiệu việc xử lý khách hàng qua một tình huống mẫu và dẫn tới các dự án đã thực hiện.
+
+## Xem nhanh
+
+[![Preview: Phan Minh Tân · Sales Tech, Data & AI](portfolio-design-assets/traffic-detection-demo.png)](portfolio-design-assets/traffic-detection-demo.png)
+
+**[Mở website và thử demo sales](https://mnhtan.github.io/)**. Tìm mục “Một lượt xử lý khách hàng” để bấm qua luồng mẫu; xem thêm các dự án về traffic, Superstore và ecommerce. Ảnh trên minh họa bài toán nhận diện xe xuất hiện trong portfolio.
+
+## Bắt đầu
+
+Bản tĩnh nằm ở [index.html](index.html), với demo ở [portfolio-design-assets/sales-demo.js](portfolio-design-assets/sales-demo.js). Repo cũng giữ mã React/Vite trong `src/`; xem hướng dẫn bên dưới nếu cần làm việc với bản đó.
+
+---
 
 Website portfolio hiện đại được xây dựng bằng React, TypeScript và TailwindCSS với thiết kế responsive và dark mode.
 
