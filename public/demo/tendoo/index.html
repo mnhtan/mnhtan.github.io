@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Demo mô phỏng thông báo chuyển khoản cho loa Tendoo; không xử lý giao dịch."><title>Demo Tendoo · Thử thông báo thanh toán</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101c2c;color:#edf6ff;font:1rem/1.6 system-ui,sans-serif}main{width:min(68rem,100% - 2rem);margin:3rem auto}header{max-width:50rem;margin-bottom:2rem}.eyebrow{font-size:.875rem;letter-spacing:.08em;font-weight:800;color:#80efdb}h1{font-size:clamp(2.1rem,5vw,4.25rem);line-height:1.05;margin:.45rem 0}h2{margin-top:0}p{color:#c3d3e4}a{color:#86f0dd} .grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}article{padding:1.4rem;background:#162941;border:1px solid #395674;border-radius:1rem}label{font-weight:700;display:block;margin:.6rem 0}select,button{font:inherit;width:100%;min-height:3rem;border-radius:.65rem;padding:.55rem .8rem}select{color:#fff;background:#102039;border:1px solid #587795}button{margin-top:1.05rem;background:#80efdb;color:#102039;border:0;font-weight:800;cursor:pointer}button:hover{background:#b8fff1}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #f7ca75;outline-offset:3px}.status{min-height:8.5rem;background:#102039;border-radius:.7rem;padding:1rem;border:1px solid #395674}.status strong{font-size:1.2rem;color:#80efdb}.status p{margin:.3rem 0}.reset{width:auto;background:transparent;color:#edf6ff;border:1px solid #587795}footer{margin-top:1.35rem}@media(max-width:680px){main{margin:2rem auto}.grid{grid-template-columns:1fr}}
+</style><main>
+<header><span class="eyebrow">DEMO TENDOO · DỮ LIỆU MẪU</span><h1>Thử thông báo thanh toán</h1><p>Chọn một số tiền mẫu, rồi xem loa sẽ thông báo như thế nào. Bản mô phỏng không tạo QR, không cần đăng nhập và không xử lý giao dịch thật.</p></header>
+<div class="grid"><article><h2>1. Tạo giao dịch mẫu</h2><label for="model">Mẫu loa</label><select id="model"><option>QR Tĩnh</option><option>QR PRO</option></select><label for="amount">Số tiền giả lập</label><select id="amount"><option value="49000">49.000 ₫</option><option value="125000">125.000 ₫</option><option value="235000">235.000 ₫</option></select><button id="try" type="button">Mô phỏng nhận thanh toán</button></article>
+<article><h2>2. Xem thông báo của loa</h2><div class="status" aria-live="polite" aria-atomic="true"><strong id="status">Đang chờ giao dịch mẫu</strong><p id="speech">Nội dung thông báo sẽ hiện ở đây.</p></div><button type="button" class="reset" id="reset">Thử lại từ đầu</button></article></div>
+<footer><a href="https://github.com/mnhtan/tendoo-voice-payment">Mã nguồn Tendoo Voice Payment</a> · <a href="https://github.com/mnhtan/tendoo-voice-payment-landing-page">Mã nguồn Landing Page</a></footer>
+</main><script>
+const get = id => document.getElementById(id);
+const money = new Intl.NumberFormat('vi-VN');
+get('try').addEventListener('click', () => {
+  const amount = money.format(Number(get('amount').value));
+  get('status').textContent = 'Đã nhận giao dịch mẫu';
+  get('speech').textContent = get('model').value + ': “Đã nhận ' + amount + ' đồng.”';
+});
+get('reset').addEventListener('click', () => {
+  get('amount').selectedIndex = 0; get('model').selectedIndex = 0;
+  get('status').textContent = 'Đang chờ giao dịch mẫu';
+  get('speech').textContent = 'Nội dung thông báo sẽ hiện ở đây.';
+  get('model').focus();
+});
+</script></html>
