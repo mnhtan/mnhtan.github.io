@@ -2,11 +2,13 @@
 
 Portfolio cá nhân kết nối bài toán kinh doanh với công cụ web, phân tích dữ liệu và AI. Trang giới thiệu việc xử lý khách hàng qua một tình huống mẫu và dẫn tới các dự án đã thực hiện.
 
-## Xem nhanh
+## Ảnh giao diện thật
 
-[![Preview: Phan Minh Tân · Sales Tech, Data & AI](portfolio-design-assets/traffic-detection-demo.png)](portfolio-design-assets/traffic-detection-demo.png)
+[**Mở demo sales trên portfolio**](https://mnhtan.github.io/#sales-demo)
 
-**[Mở website và thử demo sales](https://mnhtan.github.io/)**. Tìm mục “Một lượt xử lý khách hàng” để bấm qua luồng mẫu; xem thêm các dự án về traffic, Superstore và ecommerce. Ảnh trên minh họa bài toán nhận diện xe xuất hiện trong portfolio.
+[![Ảnh chụp màn hình demo sales trên portfolio](docs/screenshots/portfolio-demo-sales.jpg)](https://mnhtan.github.io/#sales-demo)
+
+Chọn một khách hàng mẫu, so sánh các phương án báo giá rồi thử ghi nhận bước tiếp theo.
 
 ## Bắt đầu
 
