@@ -140,15 +140,28 @@ summary:focus-visible {
   letter-spacing: 0.025em;
 }
 .atelier-opening {
+  --hero-gutter: max(45px, calc((100% - 1220px) / 2));
   position: relative;
   isolation: isolate;
+  width: 100%;
   min-height: min(790px, calc(100svh - 105px));
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   padding-block: 25px 45px;
+  padding-inline: var(--hero-gutter);
   touch-action: pan-y pinch-zoom;
+}
+.atelier-opening .hero-overline,
+.atelier-opening .atelier-foot {
+  left: var(--hero-gutter);
+  right: var(--hero-gutter);
+}
+@media (max-width: 600px) {
+  .atelier-opening {
+    --hero-gutter: 20px;
+  }
 }
 .liquid-title {
   position: relative;

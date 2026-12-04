@@ -327,25 +327,28 @@ export function mountWaterLens({ titleArea, title, canvas, toggle }) {
         (Math.sqrt(remainingArea) - mainScale) * (1 - Math.exp(-12 * delta));
       packedDrops.fill(0);
       packedDrops.set([point.x, height - point.y, radius * mainScale, 0]);
-      let minimumX = point.x - radius * 1.3;
-      let maximumX = point.x + radius * 1.3;
-      let minimumY = height - point.y - radius * 1.3;
-      let maximumY = height - point.y + radius * 1.3;
+      // Include the soft shadow and the velocity stretch, not only the glass.
+      // A tight shader bound leaves a visible rectangular cut around the drop.
+      const paintExtent = 2.2;
+      let minimumX = point.x - radius * paintExtent;
+      let maximumX = point.x + radius * paintExtent;
+      let minimumY = height - point.y - radius * paintExtent;
+      let maximumY = height - point.y + radius * paintExtent;
       fragments.forEach((fragment, index) => {
         const fragmentRadius = radius * Math.sqrt(fragment.area);
         packedDrops.set(
           [fragment.x, height - fragment.y, fragmentRadius, 0],
           (index + 1) * 4,
         );
-        minimumX = Math.min(minimumX, fragment.x - fragmentRadius * 1.4);
-        maximumX = Math.max(maximumX, fragment.x + fragmentRadius * 1.4);
+        minimumX = Math.min(minimumX, fragment.x - fragmentRadius * paintExtent);
+        maximumX = Math.max(maximumX, fragment.x + fragmentRadius * paintExtent);
         minimumY = Math.min(
           minimumY,
-          height - fragment.y - fragmentRadius * 1.4,
+          height - fragment.y - fragmentRadius * paintExtent,
         );
         maximumY = Math.max(
           maximumY,
-          height - fragment.y + fragmentRadius * 1.4,
+          height - fragment.y + fragmentRadius * paintExtent,
         );
       });
       gl.uniform4fv(uniforms["drops[0]"], packedDrops);

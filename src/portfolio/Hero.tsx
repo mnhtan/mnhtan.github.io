@@ -22,7 +22,7 @@ export default function Hero() {
     });
   }, []);
   return (
-    <section className="atelier-opening wrap" aria-labelledby="page-title">
+    <section className="atelier-opening" aria-labelledby="page-title">
       <div className="hero-overline">
         <span>PORTFOLIO / DATA & TECHNOLOGY</span>
         <span>VIETNAM · PHAN MINH TÂN</span>
