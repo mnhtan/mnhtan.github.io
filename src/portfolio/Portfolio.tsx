@@ -44,7 +44,8 @@ function ProjectArt({ project }: { project: PortfolioProject }) {
         <img
           src={project.image}
           alt={project.imageAlt}
-          loading="lazy"
+          loading="eager"
+          decoding="async"
           width="1440"
           height="1000"
         />
@@ -52,11 +53,12 @@ function ProjectArt({ project }: { project: PortfolioProject }) {
       {project.scene === "tendoo" && (
         <img
           className="speaker"
-          src="/portfolio/tendoo-product.png"
+          src="/portfolio/tendoo-product.webp"
           alt="Loa thanh toán Tendoo"
           width="1000"
           height="916"
-          loading="lazy"
+          loading="eager"
+          decoding="async"
         />
       )}
       {project.scene === "landing" && (

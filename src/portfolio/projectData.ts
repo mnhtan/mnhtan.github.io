@@ -22,7 +22,7 @@ export const projects: PortfolioProject[] = [
     contribution:
       "Tôi phát triển landing page giới thiệu loa thanh toán Tendoo, trình bày tính năng, sản phẩm và hướng dẫn sử dụng để hỗ trợ tư vấn khách hàng.",
     tools: ["HTML", "CSS", "JavaScript"],
-    image: "/portfolio/tendoo-landing-capture.jpg",
+    image: "/portfolio/tendoo-landing-capture.webp",
     imageAlt: "Landing page giới thiệu loa thanh toán Tendoo",
     scene: "tendoo",
     repo: "https://github.com/mnhtan/tendoo-voice-payment-landing-page",
@@ -37,7 +37,7 @@ export const projects: PortfolioProject[] = [
     contribution:
       "Tôi lên ý tưởng và yêu cầu từ công việc của đội AM, dùng AI hỗ trợ lập trình rồi tự kiểm tra, chỉnh sửa. Hệ thống tập trung vào hồ sơ, thư viện mẫu, quản lý landing page và theo dõi khách đăng ký.",
     tools: ["React", "TypeScript", "Cloudflare Workers", "Supabase"],
-    image: "/portfolio/am-landing-demo.jpg",
+    image: "/portfolio/am-landing-demo.webp",
     imageAlt: "Dashboard AM Landing với dữ liệu dùng thử",
     scene: "landing",
     note: "Ảnh chụp bản dùng thử, dùng dữ liệu mẫu. Mã nguồn riêng tư.",
@@ -50,7 +50,7 @@ export const projects: PortfolioProject[] = [
     contribution:
       "Báo cáo Power BI kết nối hoạt động khách hàng, hiệu suất giao dịch, nhóm merchant và các tín hiệu rủi ro. Năm trang báo cáo đi từ tổng quan đến phân khúc, merchant, risk và insight.",
     tools: ["Power BI", "Power Query", "DAX", "Design Thinking"],
-    image: "/portfolio/aurora-overview.png",
+    image: "/portfolio/aurora-overview.webp",
     imageAlt: "Trang Overview của báo cáo Aurora Banking",
     scene: "banking",
     repo: "https://github.com/mnhtan/powerbi-aurora-banking-performance-dashboard",
@@ -64,7 +64,7 @@ export const projects: PortfolioProject[] = [
     contribution:
       "Từ nhu cầu theo dõi khách hàng và chăm sóc tại Viettel, tôi lên ý tưởng, xác định yêu cầu, dùng AI hỗ trợ code rồi tự kiểm tra và chỉnh sửa. AMHub tập trung vào khách hàng, chăm sóc, gia hạn và nhập bảng tính.",
     tools: ["React", "TypeScript", "Quy trình kinh doanh"],
-    image: "/portfolio/amhub-dashboard-actual.png",
+    image: "/portfolio/amhub-dashboard-actual.webp",
     imageAlt:
       "Dashboard AMHub thật với công việc, lịch và KPI trên dữ liệu mẫu",
     scene: "crm",
@@ -78,7 +78,7 @@ export const projects: PortfolioProject[] = [
     contribution:
       "Công cụ quản lý vòng đời dự án qua 11 bước cung cấp dịch vụ, theo dõi hợp đồng, các đợt thanh toán và nhật ký thay đổi.",
     tools: ["PHP", "Quy trình 11 bước", "Excel / CSV"],
-    image: "/portfolio/protrack-dashboard-actual.png",
+    image: "/portfolio/protrack-dashboard-actual.webp",
     imageAlt:
       "Dashboard Viettel ProTrack thật với tiến độ và thanh toán trên dữ liệu mẫu",
     scene: "protrack",
