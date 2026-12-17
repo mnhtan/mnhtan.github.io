@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sổ tay Viettel Tammi</title>
+<meta name="description" content="Sổ tay hướng dẫn sử dụng Viettel Tammi: nhắn tin, gọi, tạo nhóm, họp online, bảo mật.">
+<meta property="og:title" content="Sổ tay Viettel Tammi">
+<meta property="og:description" content="Hướng dẫn từng bước có hình: nhắn tin, gọi, tạo nhóm, họp online, bảo mật.">
+<meta property="og:image" content="https://mnhtan.github.io/tammi/pages/v3-01.jpg">
+<style>
+html,body{height:100%;margin:0}
+body{background:#2a1a1d;color:#fff;font:600 16px system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,select{font:inherit;color:#fff;background:#D5002F;border:0;border-radius:999px;min-height:44px;padding:0 16px}
+button:disabled{opacity:.35}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px}
+#book img,#flat{display:block;width:100%;height:100%;object-fit:contain}
+#book .pg{background:#fff;overflow:hidden}
+#flat{display:none}
+</style>
+<div id="stage"><div id="book"></div><img id="flat" alt=""></div>
+<style>
+#bar{display:flex;gap:10px;align-items:center;justify-content:center;padding:4px 10px calc(12px + env(safe-area-inset-bottom))}
+#toc{min-width:0;flex:0 1 270px;background:#4a2e33;text-overflow:ellipsis}
+</style>
+<nav id="bar">
+<button id="prev" aria-label="Trang trước">‹</button>
+<select id="toc" aria-label="Mục lục"></select>
+<button id="next" aria-label="Trang sau">›</button>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script>
+const T=['Bìa và mục lục','Nhắn tin','Gọi thoại và gọi video','Thêm liên hệ mới','Tạo nhóm (phần 1)','Tạo nhóm (phần 2)','Tạo cuộc họp online','Vào họp bằng mã','Chỉ quản trị viên nhắn tin','Duyệt người, chặn chụp màn hình','Bảo vệ tin nhắn riêng','Quét mã QR, cài Tammi'];
+const src=i=>'pages/v3-'+String(i+1).padStart(2,'0')+'.jpg';
+const $=id=>document.getElementById(id);
+T.forEach((t,i)=>$('toc').add(new Option((i+1)+'/12 · '+t,i)));
+let cur=0,pf=null;
+function show(i){cur=i;$('toc').value=i;$('prev').disabled=i==0;$('next').disabled=i==T.length-1;
+  if(!pf){$('flat').src=src(i);$('flat').alt=T[i]}
+  try{history.replaceState(null,'',i?'#trang-'+(i+1):location.pathname)}catch(e){}}
+function go(i){i=Math.max(0,Math.min(T.length-1,i));if(pf)pf.turnToPage(i);show(i)}
+function build(){
+  const s=$('stage'),W=s.clientWidth-20,H=s.clientHeight-20;
+  const two=W>H*1.15, w=Math.floor(Math.min(W/(two?2:1),H*9/16)),h=Math.floor(w*16/9);
+  if(pf){try{pf.destroy()}catch(e){}}
+  let b=document.createElement('div');b.id='book';
+  const old=$('book');if(old)old.replaceWith(b);else s.prepend(b);
+  T.forEach((t,i)=>{const d=document.createElement('div');d.className='pg';d.innerHTML='<img src="'+src(i)+'" alt="'+t+'">';b.append(d)});
+  pf=new St.PageFlip(b,{width:w,height:h,size:'fixed',showCover:true,usePortrait:!two,startPage:cur,maxShadowOpacity:.4,mobileScrollSupport:false,
+    flippingTime:matchMedia('(prefers-reduced-motion: reduce)').matches?1:700});
+  if(!two)b.style.width=w+'px';
+  pf.loadFromHTML(b.querySelectorAll('.pg'));
+  pf.on('flip',e=>show(e.data));
+  show(cur);
+}
+const m=location.hash.match(/^#trang-(\d+)$/);if(m)cur=Math.min(T.length,Math.max(1,+m[1]))-1;
+if(window.St){build();let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(build,250)})}
+else{$('book').style.display='none';$('flat').style.display='block';show(cur)}
+$('prev').onclick=()=>pf?pf.flipPrev():go(cur-1);
+$('next').onclick=()=>pf?pf.flipNext():go(cur+1);
+$('toc').onchange=e=>go(+e.target.value);
+addEventListener('keydown',e=>{if(e.target.id=='toc')return;if(e.key=='ArrowRight')$('next').click();if(e.key=='ArrowLeft')$('prev').click()});
+</script>
+</body>
+</html>
