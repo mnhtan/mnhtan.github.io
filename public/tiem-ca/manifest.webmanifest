@@ -1,0 +1,42 @@
+{
+ "name": "Tiệm cá nhỏ",
+ "short_name": "Tiệm cá",
+ "description": "Game mở tiệm cá cảnh ngay trong trình duyệt. Nuôi hơn một trăm loài cá, tép, ốc trong bể kính 3D, lai ra màu mới, trang trí bể rồi bán cho khách. Chơi miễn phí, không cần cài đặt.",
+ "lang": "vi",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#06222b",
+ "theme_color": "#06222b",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
